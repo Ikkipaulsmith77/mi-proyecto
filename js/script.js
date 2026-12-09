@@ -1,7 +1,27 @@
 const hello = document.querySelector("#hello");
 const word = document.querySelector("#word");
 const refreshButton = document.querySelector("#refresh");
+const starfield = document.querySelector("#starfield");
 const message = "Hello World!";
+
+function createStarfield() {
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < 42; i += 1) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.textContent = Math.random() > 0.35 ? "✦" : "✧";
+    star.style.setProperty("--left", `${Math.random() * 100}%`);
+    star.style.setProperty("--size", `${8 + Math.random() * 13}px`);
+    star.style.setProperty("--duration", `${6 + Math.random() * 9}s`);
+    star.style.setProperty("--delay", `-${Math.random() * 15}s`);
+    star.style.setProperty("--drift", `${(Math.random() - 0.5) * 150}px`);
+    star.style.opacity = `${0.35 + Math.random() * 0.65}`;
+    fragment.append(star);
+  }
+
+  starfield.append(fragment);
+}
 
 function buildLetters() {
   word.replaceChildren();
@@ -56,6 +76,7 @@ function changeBackgroundColor() {
   document.body.style.backgroundColor = `hsl(${nextHue}, 55%, 42%)`;
 }
 
+createStarfield();
 buildLetters();
 window.setTimeout(explode, 250);
 
