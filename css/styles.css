@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  --background: #090914;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(73, 42, 130, 0.25), transparent 42%),
+    var(--background);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.stage {
+  width: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+.hello {
+  position: relative;
+  display: inline-block;
+  padding: 24px 8px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 47px;
+  font-size: clamp(30px, 8vw, 47px);
+  font-weight: 850;
+  letter-spacing: -2px;
+  line-height: 1.2;
+  perspective: 500px;
+}
+
+.letter {
+  display: inline-block;
+  color: hsl(var(--hue), 100%, 68%);
+  text-shadow:
+    0 0 8px hsla(var(--hue), 100%, 65%, 0.8),
+    0 0 22px hsla(var(--hue), 100%, 55%, 0.45);
+  animation: arrive 650ms cubic-bezier(.2, 1.5, .4, 1) both;
+  animation-delay: calc(var(--i) * 35ms);
+  transform-origin: center;
+}
+
+.letter.space {
+  width: 0.28em;
+}
+
+.hello.burst .letter:not(.space) {
+  animation: burst 780ms cubic-bezier(.15, .8, .25, 1.25) both;
+  animation-delay: calc(var(--i) * 18ms);
+}
+
+.particle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  pointer-events: none;
+  background: hsl(var(--hue), 100%, 65%);
+  box-shadow: 0 0 12px currentColor;
+  animation: particle 850ms ease-out forwards;
+}
+
+.hint {
+  margin: 18px 0 0;
+  color: #aaa6c5;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+@keyframes arrive {
+  0% { opacity: 0; transform: translateY(35px) rotateX(-90deg) scale(.3); }
+  70% { opacity: 1; transform: translateY(-8px) rotateX(12deg) scale(1.15); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+
+@keyframes burst {
+  0%, 100% { transform: translate(0, 0) rotate(0) scale(1); }
+  25% { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)) scale(1.5); }
+  55% { transform: translate(calc(var(--dx) * -0.35), calc(var(--dy) * -0.35)) rotate(calc(var(--turn) * -0.4)) scale(.75); }
+}
+
+@keyframes particle {
+  to {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
