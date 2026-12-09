@@ -3,21 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#777777">
-  <meta name="description" content="Una pequeña explosión de color hecha con HTML, CSS y JavaScript.">
-  <title>Hello World! 🎆</title>
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Un pequeño laboratorio creativo hecho con HTML, CSS, JavaScript y GSAP.">
+  <title>¡Bienvenido! ✨</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <div class="starfield" id="starfield" aria-hidden="true"></div>
-  <div class="version-badge" aria-label="Versión web 1.0.0">WEB v1.0.0</div>
+  <div class="version-badge" aria-label="Versión web 1.1.0">WEB v1.1.0</div>
+
   <main class="stage">
-    <div class="hello" id="hello" aria-label="Hello World">
-      <span class="word" id="word"></span>
-    </div>
-    <p class="hint">Tocá el texto para hacerlo explotar otra vez ✨</p>
-    <button class="refresh-button" id="refresh" type="button">Actualizar</button>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="character-wrap" id="character">
+        <svg class="character" viewBox="0 0 320 390" role="img" aria-labelledby="character-title">
+          <title id="character-title">Un personaje cartoon saludando con la mano</title>
+          <defs>
+            <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="skin" x1="0" x2="0.8" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffd4ad"/>
+              <stop offset="1" stop-color="#e9a477"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Piernas y zapatillas -->
+          <path d="M91 292 Q77 329 67 354 L133 367 L163 310Z" fill="#202b42" stroke="#101827" stroke-width="7"/>
+          <path d="M166 300 Q190 326 215 351 L267 343 L244 292Z" fill="#202b42" stroke="#101827" stroke-width="7"/>
+          <path d="M57 346 Q88 339 139 357 Q151 369 139 382 L48 382 Q30 371 57 346Z" fill="#e7edf7" stroke="#101827" stroke-width="7"/>
+          <path d="M202 343 Q231 333 271 343 Q289 357 272 376 L194 376 Q182 359 202 343Z" fill="#e7edf7" stroke="#101827" stroke-width="7"/>
+          <path d="M58 363 L133 371 M207 360 L276 361" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Torso -->
+          <path d="M91 169 Q112 148 155 151 Q202 148 226 181 L248 300 Q204 324 78 306 L67 210 Q70 184 91 169Z" fill="url(#hoodie)" stroke="#101827" stroke-width="8"/>
+          <path d="M115 168 Q154 197 192 167 L208 202 Q162 228 99 197Z" fill="#172554" stroke="#101827" stroke-width="6"/>
+          <path d="M119 207 L113 292 M205 207 L216 291" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+          <path d="M151 224 L166 240 L181 224" fill="none" stroke="#dbeafe" stroke-width="5" stroke-linecap="round"/>
+          <path d="M165 239 L165 278" stroke="#dbeafe" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Cuello y cabeza -->
+          <path d="M135 146 L137 177 Q159 194 183 173 L181 140Z" fill="url(#skin)" stroke="#101827" stroke-width="6"/>
+          <ellipse cx="160" cy="99" rx="66" ry="76" fill="url(#skin)" stroke="#101827" stroke-width="7"/>
+          <path d="M96 93 Q86 33 140 23 Q184 2 220 44 Q241 62 222 102 Q211 75 191 69 Q169 88 134 72 Q120 93 96 106Z" fill="#30243a" stroke="#101827" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M111 55 Q126 19 158 26 M150 43 Q184 12 207 48 M190 52 Q219 44 225 75" fill="none" stroke="#59405b" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="136" cy="105" rx="8" ry="12" fill="#172033"/>
+          <ellipse cx="185" cy="105" rx="8" ry="12" fill="#172033"/>
+          <circle cx="139" cy="101" r="3" fill="#fff"/>
+          <circle cx="188" cy="101" r="3" fill="#fff"/>
+          <path d="M147 133 Q162 148 180 132" fill="none" stroke="#8f3d45" stroke-width="5" stroke-linecap="round"/>
+          <path d="M111 119 Q124 126 135 119 M190 119 Q201 126 211 118" fill="none" stroke="#e98d83" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Brazo que saluda, separado para animarlo -->
+          <g id="wave-arm" style="transform-box: view-box; transform-origin: 92px 190px;">
+            <path d="M94 194 Q69 171 59 132 L47 89" fill="none" stroke="#101827" stroke-width="31" stroke-linecap="round"/>
+            <path d="M94 194 Q69 171 59 132 L47 89" fill="none" stroke="#2563eb" stroke-width="21" stroke-linecap="round"/>
+            <path d="M47 91 Q23 82 25 58 Q26 47 35 49 L40 68 L42 31 Q43 18 52 20 Q61 21 59 35 L58 64 L67 27 Q70 16 79 21 Q87 26 81 41 L72 69 L88 45 Q96 36 103 44 Q109 51 100 62 L76 95 Q64 108 47 91Z" fill="url(#skin)" stroke="#101827" stroke-width="6" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Brazo apoyado -->
+          <path d="M218 204 Q252 223 260 258 Q264 275 246 281 Q228 286 217 264 L192 231Z" fill="#2563eb" stroke="#101827" stroke-width="8"/>
+          <path d="M242 267 Q262 262 275 277 Q284 292 267 300 L229 294 Q216 283 242 267Z" fill="url(#skin)" stroke="#101827" stroke-width="6"/>
+        </svg>
+      </div>
+
+      <div class="speech" id="speech">
+        <span class="speech-kicker">HEY, ¡HOLA!</span>
+        <h1 id="welcome-title">¡Bienvenido a mi página!</h1>
+        <p>Explorá tranquilo. Hay ideas, experimentos y cosas interesantes por acá.</p>
+        <span class="speech-tail" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <p class="hint" id="hint">¡Qué bueno tenerte por acá! 👋</p>
+    <button class="refresh-button" id="replay" type="button">Volver a saludar</button>
   </main>
 </body>
 </html>
