@@ -1,5 +1,6 @@
 const hello = document.querySelector("#hello");
 const word = document.querySelector("#word");
+const refreshButton = document.querySelector("#refresh");
 const message = "Hello World!";
 
 function buildLetters() {
@@ -51,6 +52,10 @@ buildLetters();
 window.setTimeout(explode, 250);
 
 hello.addEventListener("click", explode);
+refreshButton.addEventListener("click", () => {
+  window.location.reload();
+});
+
 hello.addEventListener("animationend", (event) => {
   if (event.animationName === "burst") {
     hello.classList.remove("burst");
