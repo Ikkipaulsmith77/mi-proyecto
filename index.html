@@ -3,82 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Un pequeño laboratorio creativo hecho con HTML, CSS, JavaScript y GSAP.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Un pequeño laboratorio creativo hecho con HTML, CSS y JavaScript.">
   <title>¡Bienvenido! ✨</title>
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
-  <div class="starfield" id="starfield" aria-hidden="true"></div>
-  <div class="version-badge" aria-label="Versión web 1.1.0">WEB v1.1.0</div>
+  <div class="version-badge" aria-label="Versión web 1.2.0">WEB v1.2.0</div>
 
   <main class="stage">
-    <section class="welcome" aria-labelledby="welcome-title">
-      <div class="character-wrap" id="character">
-        <svg class="character" viewBox="0 0 320 390" role="img" aria-labelledby="character-title">
-          <title id="character-title">Un personaje cartoon saludando con la mano</title>
-          <defs>
-            <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stop-color="#38bdf8"/>
-              <stop offset="1" stop-color="#1d4ed8"/>
-            </linearGradient>
-            <linearGradient id="skin" x1="0" x2="0.8" y1="0" y2="1">
-              <stop offset="0" stop-color="#ffd4ad"/>
-              <stop offset="1" stop-color="#e9a477"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Piernas y zapatillas -->
-          <path d="M91 292 Q77 329 67 354 L133 367 L163 310Z" fill="#202b42" stroke="#101827" stroke-width="7"/>
-          <path d="M166 300 Q190 326 215 351 L267 343 L244 292Z" fill="#202b42" stroke="#101827" stroke-width="7"/>
-          <path d="M57 346 Q88 339 139 357 Q151 369 139 382 L48 382 Q30 371 57 346Z" fill="#e7edf7" stroke="#101827" stroke-width="7"/>
-          <path d="M202 343 Q231 333 271 343 Q289 357 272 376 L194 376 Q182 359 202 343Z" fill="#e7edf7" stroke="#101827" stroke-width="7"/>
-          <path d="M58 363 L133 371 M207 360 L276 361" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
-
-          <!-- Torso -->
-          <path d="M91 169 Q112 148 155 151 Q202 148 226 181 L248 300 Q204 324 78 306 L67 210 Q70 184 91 169Z" fill="url(#hoodie)" stroke="#101827" stroke-width="8"/>
-          <path d="M115 168 Q154 197 192 167 L208 202 Q162 228 99 197Z" fill="#172554" stroke="#101827" stroke-width="6"/>
-          <path d="M119 207 L113 292 M205 207 L216 291" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
-          <path d="M151 224 L166 240 L181 224" fill="none" stroke="#dbeafe" stroke-width="5" stroke-linecap="round"/>
-          <path d="M165 239 L165 278" stroke="#dbeafe" stroke-width="4" stroke-linecap="round"/>
-
-          <!-- Cuello y cabeza -->
-          <path d="M135 146 L137 177 Q159 194 183 173 L181 140Z" fill="url(#skin)" stroke="#101827" stroke-width="6"/>
-          <ellipse cx="160" cy="99" rx="66" ry="76" fill="url(#skin)" stroke="#101827" stroke-width="7"/>
-          <path d="M96 93 Q86 33 140 23 Q184 2 220 44 Q241 62 222 102 Q211 75 191 69 Q169 88 134 72 Q120 93 96 106Z" fill="#30243a" stroke="#101827" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M111 55 Q126 19 158 26 M150 43 Q184 12 207 48 M190 52 Q219 44 225 75" fill="none" stroke="#59405b" stroke-width="9" stroke-linecap="round"/>
-          <ellipse cx="136" cy="105" rx="8" ry="12" fill="#172033"/>
-          <ellipse cx="185" cy="105" rx="8" ry="12" fill="#172033"/>
-          <circle cx="139" cy="101" r="3" fill="#fff"/>
-          <circle cx="188" cy="101" r="3" fill="#fff"/>
-          <path d="M147 133 Q162 148 180 132" fill="none" stroke="#8f3d45" stroke-width="5" stroke-linecap="round"/>
-          <path d="M111 119 Q124 126 135 119 M190 119 Q201 126 211 118" fill="none" stroke="#e98d83" stroke-width="5" stroke-linecap="round"/>
-
-          <!-- Brazo que saluda, separado para animarlo -->
-          <g id="wave-arm" style="transform-box: view-box; transform-origin: 92px 190px;">
-            <path d="M94 194 Q69 171 59 132 L47 89" fill="none" stroke="#101827" stroke-width="31" stroke-linecap="round"/>
-            <path d="M94 194 Q69 171 59 132 L47 89" fill="none" stroke="#2563eb" stroke-width="21" stroke-linecap="round"/>
-            <path d="M47 91 Q23 82 25 58 Q26 47 35 49 L40 68 L42 31 Q43 18 52 20 Q61 21 59 35 L58 64 L67 27 Q70 16 79 21 Q87 26 81 41 L72 69 L88 45 Q96 36 103 44 Q109 51 100 62 L76 95 Q64 108 47 91Z" fill="url(#skin)" stroke="#101827" stroke-width="6" stroke-linejoin="round"/>
+    <section class="illustration" aria-label="Ilustración de un desarrollador trabajando en su computadora">
+      <svg class="developer-scene" viewBox="0 0 768 486" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="scene-title">Desarrollador trabajando en su computadora</title>
+        <desc id="scene-desc">Ilustración plana de un hombre de cabello oscuro, camisa naranja y chaqueta blanca, sentado frente a una computadora portátil. A su lado hay una taza con el símbolo de código y líneas decorativas.</desc>
+        <defs>
+          <clipPath id="scene-clip"><rect width="768" height="486"/></clipPath>
+        </defs>
+        <g clip-path="url(#scene-clip)">
+          <rect width="768" height="486" fill="#fff"/>
+          <!-- Decoración de código -->
+          <g id="code-decoration" fill="none" stroke-linecap="round">
+            <path d="M526 151h58" stroke="#ff681b" stroke-width="13"/>
+            <path d="M526 173h71 M609 173h109" stroke="#2e176f" stroke-width="12"/>
+            <path d="M526 197h63 M604 197h5 M620 197h62" stroke="#2e176f" stroke-width="12"/>
+            <path d="M526 220h114 M654 220h60" stroke="#2e176f" stroke-width="12"/>
+            <path d="M546 244h105 M670 244h40" stroke="#ff681b" stroke-width="13"/>
+            <path d="M526 267h30" stroke="#2e176f" stroke-width="12"/>
           </g>
 
-          <!-- Brazo apoyado -->
-          <path d="M218 204 Q252 223 260 258 Q264 275 246 281 Q228 286 217 264 L192 231Z" fill="#2563eb" stroke="#101827" stroke-width="8"/>
-          <path d="M242 267 Q262 262 275 277 Q284 292 267 300 L229 294 Q216 283 242 267Z" fill="url(#skin)" stroke="#101827" stroke-width="6"/>
-        </svg>
-      </div>
+          <!-- Silla -->
+          <g id="chair" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round">
+            <path d="M66 484V271c0-44 36-80 81-80h155c26 0 43 19 43 44v249"/>
+            <path d="M66 484h279"/>
+          </g>
 
-      <div class="speech" id="speech">
-        <span class="speech-kicker">HEY, ¡HOLA!</span>
-        <h1 id="welcome-title">¡Bienvenido a mi página!</h1>
-        <p>Explorá tranquilo. Hay ideas, experimentos y cosas interesantes por acá.</p>
-        <span class="speech-tail" aria-hidden="true"></span>
-      </div>
+          <!-- Cabello, detrás de la cabeza -->
+          <g id="hair" fill="#2e176f">
+            <path d="M287 102c-7-31 10-60 39-72 27-11 51-1 63 20 13-32 44-50 79-43 38 8 60 41 52 76-7 31-39 53-78 62-40 10-76 6-106-6-25 17-48 24-64 11-22-17-19-43 15-48z"/>
+            <path d="M321 93c-5 34-24 47-47 45-28-2-42-28-33-54 8-23 27-34 52-29z"/>
+          </g>
+
+          <!-- Oreja y rostro -->
+          <g id="head">
+            <path d="M286 128c-15 0-22 10-20 23 2 12 12 18 26 17" fill="#fff" stroke="#2e176f" stroke-width="3"/>
+            <path d="M314 93c22 2 42 10 62 11 21 2 43-1 59-11v69c0 54-25 92-72 91-43-1-66-31-69-78z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M353 116q8-8 17-4M406 112q9-5 17 1" fill="none" stroke="#2e176f" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="369" cy="145" rx="3.2" ry="5.5" fill="#2e176f"/>
+            <ellipse cx="402" cy="144" rx="3.2" ry="5.5" fill="#2e176f"/>
+            <path d="M388 157l-1 14 8 1" fill="none" stroke="#2e176f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M363 181q13 17 28 2" fill="none" stroke="#2e176f" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Torso y chaqueta -->
+          <g id="body">
+            <path d="M304 180c-33 7-54 28-60 61l-18 91 100 24 119-9 25-104c-8-36-29-57-58-64l-31 43-39 28-42-30z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M296 208l-44 39 40 25-35 24-37-17 17-41c9-25 28-44 59-51z" fill="#2e176f"/>
+            <path d="M416 207l34 25-20 43-33-26z" fill="#2e176f"/>
+            <path d="M300 209l64 73 41-73-10 167-53-8z" fill="#ff681b" stroke="#2e176f" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M299 208l-17 25 38 36-8-48zM407 207l16 25-31 38 5-48z" fill="#fff" stroke="#2e176f" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M318 294q18 15 24 51M408 294q-9 19-8 48" fill="none" stroke="#2e176f" stroke-width="3" stroke-linecap="round"/>
+            <path d="M235 351q70-8 131-9" fill="none" stroke="#2e176f" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Brazo izquierdo apoyado -->
+          <g id="left-arm">
+            <path d="M252 246c-31 9-58 30-75 56l-31 45c-9 13-7 31 6 40l19 14 23-48 36-31 43-33z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M176 345c-18 1-30 15-27 31l6 21 19 12 14-33z" fill="#fff" stroke="#2e176f" stroke-width="3"/>
+          </g>
+
+          <!-- Brazo derecho -->
+          <g id="right-arm">
+            <path d="M431 238c27 18 49 46 62 76l-27 34-42-48-30-37z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M466 328q18-7 29 5l12 20-18 20-33-13z" fill="#fff" stroke="#2e176f" stroke-width="3"/>
+          </g>
+
+          <!-- Taza -->
+          <g id="mug">
+            <path d="M91 424c-14-2-21 9-20 23 1 13 11 20 22 17" fill="none" stroke="#2e176f" stroke-width="5"/>
+            <path d="M103 414h66v58c0 12-8 19-20 19h-27c-12 0-19-8-19-19z" fill="#2e176f"/>
+            <path d="M119 441l-9 8 9 7M151 441l9 8-9 7M141 437l-13 26" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Escritorio -->
+          <path d="M0 484h768" stroke="#2e176f" stroke-width="4"/>
+
+          <!-- Portátil en primer plano -->
+          <g id="laptop">
+            <path d="M435 318h231c10 0 15 6 12 16l-34 150H400l22-150c2-10 5-16 13-16z" fill="#2e176f"/>
+            <path d="M399 484h269l25 2H382z" fill="#2e176f"/>
+            <path d="M541 374c-9-8-18-4-16 3 2 6 12 9 16 13 5-7 14-11 12-17-2-7-10-6-12 1z" fill="#fff"/>
+            <path d="M543 389l-4 14M545 390l8 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
     </section>
 
-    <p class="hint" id="hint">¡Qué bueno tenerte por acá! 👋</p>
-    <button class="refresh-button" id="replay" type="button">Volver a saludar</button>
+    <section class="welcome-copy" aria-labelledby="welcome-title">
+      <h1 id="welcome-title">¡Bienvenido a mi página!</h1>
+      <p>Explorá tranquilo. Hay ideas, experimentos y cosas interesantes por acá.</p>
+    </section>
   </main>
 </body>
 </html>
