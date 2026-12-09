@@ -48,8 +48,19 @@ function explode() {
   makeParticles();
 }
 
+function changeBackgroundColor() {
+  const currentHue = Number(document.body.dataset.hue || 220);
+  const nextHue = (currentHue + 65 + Math.random() * 110) % 360;
+
+  document.body.dataset.hue = nextHue;
+  document.body.style.backgroundColor = `hsl(${nextHue}, 55%, 42%)`;
+}
+
 buildLetters();
 window.setTimeout(explode, 250);
+
+// El fondo cambia a un nuevo color cada segundo.
+window.setInterval(changeBackgroundColor, 1000);
 
 hello.addEventListener("click", explode);
 refreshButton.addEventListener("click", () => {
