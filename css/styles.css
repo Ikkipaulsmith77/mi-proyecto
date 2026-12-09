@@ -38,7 +38,6 @@ body {
   display: inline-block;
   white-space: nowrap;
   font-size: 47px;
-  font-size: clamp(30px, 8vw, 47px);
   font-weight: 850;
   letter-spacing: -2px;
   line-height: 1.2;
