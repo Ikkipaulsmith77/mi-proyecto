@@ -10,93 +10,21 @@
   <script src="js/script.js" defer></script>
 </head>
 <body>
-  <div class="version-badge" aria-label="Versión web 1.2.0">WEB v1.2.0</div>
+  <div class="version-badge" aria-label="Versión web 1.3.0">WEB v1.3.0</div>
 
   <main class="stage">
-    <section class="illustration" aria-label="Ilustración de un desarrollador trabajando en su computadora">
-      <svg class="developer-scene" viewBox="0 0 768 486" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
-        <title id="scene-title">Desarrollador trabajando en su computadora</title>
-        <desc id="scene-desc">Ilustración plana de un hombre de cabello oscuro, camisa naranja y chaqueta blanca, sentado frente a una computadora portátil. A su lado hay una taza con el símbolo de código y líneas decorativas.</desc>
-        <defs>
-          <clipPath id="scene-clip"><rect width="768" height="486"/></clipPath>
-        </defs>
-        <g clip-path="url(#scene-clip)">
-          <rect width="768" height="486" fill="#fff"/>
-          <!-- Decoración de código -->
-          <g id="code-decoration" fill="none" stroke-linecap="round">
-            <path d="M526 151h58" stroke="#ff681b" stroke-width="13"/>
-            <path d="M526 173h71 M609 173h109" stroke="#2e176f" stroke-width="12"/>
-            <path d="M526 197h63 M604 197h5 M620 197h62" stroke="#2e176f" stroke-width="12"/>
-            <path d="M526 220h114 M654 220h60" stroke="#2e176f" stroke-width="12"/>
-            <path d="M546 244h105 M670 244h40" stroke="#ff681b" stroke-width="13"/>
-            <path d="M526 267h30" stroke="#2e176f" stroke-width="12"/>
+    <section class="illustration" aria-label="Ilustración de Arale">
+      <div class="character-wrap">
+        <img class="character-image" src="img/arale.png" alt="Arale con gorra y gafas, levantando las manos">
+        <svg class="blink-overlay" viewBox="0 0 594.085394 758.586756" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g class="blink-lids" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linecap="round">
+            <ellipse cx="251" cy="263" rx="20" ry="42" stroke="none"/>
+            <path d="M232 263 Q251 269 270 263" fill="none"/>
+            <ellipse cx="349" cy="278" rx="20" ry="38" stroke="none"/>
+            <path d="M330 278 Q349 284 368 278" fill="none"/>
           </g>
-
-          <!-- Silla -->
-          <g id="chair" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round">
-            <path d="M66 484V271c0-44 36-80 81-80h155c26 0 43 19 43 44v249"/>
-            <path d="M66 484h279"/>
-          </g>
-
-          <!-- Cabello, detrás de la cabeza -->
-          <g id="hair" fill="#2e176f">
-            <path d="M287 102c-7-31 10-60 39-72 27-11 51-1 63 20 13-32 44-50 79-43 38 8 60 41 52 76-7 31-39 53-78 62-40 10-76 6-106-6-25 17-48 24-64 11-22-17-19-43 15-48z"/>
-            <path d="M321 93c-5 34-24 47-47 45-28-2-42-28-33-54 8-23 27-34 52-29z"/>
-          </g>
-
-          <!-- Oreja y rostro -->
-          <g id="head">
-            <path d="M286 128c-15 0-22 10-20 23 2 12 12 18 26 17" fill="#fff" stroke="#2e176f" stroke-width="3"/>
-            <path d="M314 93c22 2 42 10 62 11 21 2 43-1 59-11v69c0 54-25 92-72 91-43-1-66-31-69-78z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M353 116q8-8 17-4M406 112q9-5 17 1" fill="none" stroke="#2e176f" stroke-width="3.5" stroke-linecap="round"/>
-            <ellipse cx="369" cy="145" rx="3.2" ry="5.5" fill="#2e176f"/>
-            <ellipse cx="402" cy="144" rx="3.2" ry="5.5" fill="#2e176f"/>
-            <path d="M388 157l-1 14 8 1" fill="none" stroke="#2e176f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M363 181q13 17 28 2" fill="none" stroke="#2e176f" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-
-          <!-- Torso y chaqueta -->
-          <g id="body">
-            <path d="M304 180c-33 7-54 28-60 61l-18 91 100 24 119-9 25-104c-8-36-29-57-58-64l-31 43-39 28-42-30z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M296 208l-44 39 40 25-35 24-37-17 17-41c9-25 28-44 59-51z" fill="#2e176f"/>
-            <path d="M416 207l34 25-20 43-33-26z" fill="#2e176f"/>
-            <path d="M300 209l64 73 41-73-10 167-53-8z" fill="#ff681b" stroke="#2e176f" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M299 208l-17 25 38 36-8-48zM407 207l16 25-31 38 5-48z" fill="#fff" stroke="#2e176f" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M318 294q18 15 24 51M408 294q-9 19-8 48" fill="none" stroke="#2e176f" stroke-width="3" stroke-linecap="round"/>
-            <path d="M235 351q70-8 131-9" fill="none" stroke="#2e176f" stroke-width="3" stroke-linecap="round"/>
-          </g>
-
-          <!-- Brazo izquierdo apoyado -->
-          <g id="left-arm">
-            <path d="M252 246c-31 9-58 30-75 56l-31 45c-9 13-7 31 6 40l19 14 23-48 36-31 43-33z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M176 345c-18 1-30 15-27 31l6 21 19 12 14-33z" fill="#fff" stroke="#2e176f" stroke-width="3"/>
-          </g>
-
-          <!-- Brazo derecho -->
-          <g id="right-arm">
-            <path d="M431 238c27 18 49 46 62 76l-27 34-42-48-30-37z" fill="#fff" stroke="#2e176f" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M466 328q18-7 29 5l12 20-18 20-33-13z" fill="#fff" stroke="#2e176f" stroke-width="3"/>
-          </g>
-
-          <!-- Taza -->
-          <g id="mug">
-            <path d="M91 424c-14-2-21 9-20 23 1 13 11 20 22 17" fill="none" stroke="#2e176f" stroke-width="5"/>
-            <path d="M103 414h66v58c0 12-8 19-20 19h-27c-12 0-19-8-19-19z" fill="#2e176f"/>
-            <path d="M119 441l-9 8 9 7M151 441l9 8-9 7M141 437l-13 26" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-
-          <!-- Escritorio -->
-          <path d="M0 484h768" stroke="#2e176f" stroke-width="4"/>
-
-          <!-- Portátil en primer plano -->
-          <g id="laptop">
-            <path d="M435 318h231c10 0 15 6 12 16l-34 150H400l22-150c2-10 5-16 13-16z" fill="#2e176f"/>
-            <path d="M399 484h269l25 2H382z" fill="#2e176f"/>
-            <path d="M541 374c-9-8-18-4-16 3 2 6 12 9 16 13 5-7 14-11 12-17-2-7-10-6-12 1z" fill="#fff"/>
-            <path d="M543 389l-4 14M545 390l8 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </g>
-      </svg>
+        </svg>
+      </div>
     </section>
 
     <section class="welcome-copy" aria-labelledby="welcome-title">
